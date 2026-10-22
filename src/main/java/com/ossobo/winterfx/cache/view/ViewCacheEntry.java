@@ -1,4 +1,4 @@
-package com.ossobo.winterfx.cache;
+package com.ossobo.winterfx.cache.view;
 
 import com.ossobo.winterfx.view.injection.ViewState;
 import com.ossobo.winterfx.view.loader.LoadedView;

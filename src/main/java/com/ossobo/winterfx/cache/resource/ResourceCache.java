@@ -1,4 +1,4 @@
-package com.ossobo.winterfx.resources.cache;
+package com.ossobo.winterfx.cache.resource;
 
 import java.util.Map;
 import java.util.Optional;

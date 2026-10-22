@@ -2,7 +2,6 @@
 // Atualizado para usar ResourceModule (Fachada) e remover NotificationViewResolver
 package com.ossobo.winterfx.notifications;
 
-import com.ossobo.winterfx.anotations.Component;
 import com.ossobo.winterfx.anotations.Inject;
 import com.ossobo.winterfx.notifications.enums.NotificationType;
 import com.ossobo.winterfx.resources.ResourceModule;
@@ -10,7 +9,6 @@ import com.ossobo.winterfx.resources.enums.ResourceType;
 import com.ossobo.winterfx.sound.SoundManager;
 import com.ossobo.winterfx.sound.enums.SoundType;
 import com.ossobo.winterfx.view.alert.AlertManager;
-
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;

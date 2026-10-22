@@ -62,7 +62,8 @@ public record ViewDescriptor(
         boolean confirmationRequired,
         long autoCloseMillis,
         String confirmText,
-        String cancelText
+        String cancelText,
+        boolean singleton
 ) implements ResourceDescriptor {
 
     /**
@@ -169,6 +170,7 @@ public record ViewDescriptor(
         private long autoCloseMillis;
         private String confirmText = "OK";
         private String cancelText = "Cancelar";
+        private boolean singleton = true;
 
         public Builder id(String id) { this.id = id; return this; }
         public Builder fxmlUrl(URL url) { this.fxmlUrl = url; return this; }
@@ -220,6 +222,7 @@ public record ViewDescriptor(
         public Builder autoCloseMillis(long ms) { this.autoCloseMillis = ms; return this; }
         public Builder confirmText(String ct) { this.confirmText = ct; return this; }
         public Builder cancelText(String ct) { this.cancelText = ct; return this; }
+        public Builder singleton(boolean s) { this.singleton = s; return this; }
 
         public Builder asView() {
             this.modeUse = ModeUse.VIEW;
@@ -231,6 +234,9 @@ public record ViewDescriptor(
             this.alertType = type;
             return this;
         }
+
+        public boolean isSingleton() { return singleton; }
+        public boolean isTemporary() { return !singleton; }
 
         public ViewDescriptor build() {
             // Validações de negócio
@@ -253,7 +259,8 @@ public record ViewDescriptor(
                     initMethod, resourceBundle, styleClasses, tags, description, encoding,
                     rolesAllowed, authenticated, publishes, subscribes, alertType, modality,
                     soundUrl, alertIconUrl, confirmationRequired, autoCloseMillis,
-                    confirmText, cancelText
+                    confirmText, cancelText,
+                    singleton
             );
         }
     }

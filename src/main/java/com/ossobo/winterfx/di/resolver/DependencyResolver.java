@@ -9,14 +9,15 @@ import com.ossobo.winterfx.di.lifecycle.LifecycleManager;
 import com.ossobo.winterfx.di.lifecycle.events.LifecycleEventPublisher;
 import com.ossobo.winterfx.di.lifecycle.interfaces.DependencyLifecycleListener;
 import com.ossobo.winterfx.di.scopes.ScopeManager;
-import com.ossobo.winterfx.di.scopes.interfaces.ScopeInterface;
-import com.ossobo.winterfx.scanner.enums.ScopeType;
 import com.ossobo.winterfx.scanner.models.BeanDefinition;
 import com.ossobo.winterfx.scanner.registry.BeanRegistry;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
-import java.util.*;
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**

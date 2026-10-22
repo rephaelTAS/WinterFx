@@ -4,7 +4,6 @@ package com.ossobo.winterfx.imagemanager.image;
 
 import javafx.scene.image.Image;
 
-import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;

@@ -5,13 +5,15 @@ import com.ossobo.winterfx.anotations.PostConstruct;
 import com.ossobo.winterfx.anotations.PreDestroy;
 import com.ossobo.winterfx.anotations.Value;
 import com.ossobo.winterfx.scanner.models.InjectionPoint;
-import com.ossobo.winterfx.scanner.models.InjectionType;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Extrator de metadados de beans.

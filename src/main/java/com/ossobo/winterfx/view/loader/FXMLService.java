@@ -5,13 +5,12 @@ import com.ossobo.winterfx.resources.descriptor.ViewDescriptor;
 import com.ossobo.winterfx.view.exceptios.ViewEngineException;
 import com.ossobo.winterfx.view.injection.ReactiveViewInjector;
 import com.ossobo.winterfx.view.injection.ViewState;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 
 import java.io.IOException;
-import java.util.Map;
 import java.lang.System.Logger;
+import java.util.Map;
 
 /**
  * FXMLService v12.0 - Responsável APENAS por carregar FXML e extrair namespace.

@@ -9,14 +9,9 @@ import com.ossobo.winterfx.imagemanager.image.ImageViewFactory;
 import com.ossobo.winterfx.resources.ResourceModule;
 import com.ossobo.winterfx.resources.descriptor.ImageDescriptor;
 import com.ossobo.winterfx.resources.enums.ResourceType;
-
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.*;
 
 import java.util.List;
 import java.util.Map;

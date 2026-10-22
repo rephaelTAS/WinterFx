@@ -48,4 +48,22 @@ public @interface RegisterView {
     String[] publishes() default {};
     String[] subscribes() default {};
 
+    /**
+     * Define o comportamento de cache da view.
+     *
+     * <ul>
+     *   <li>{@code true} (padrão) — a view é carregada uma única vez e
+     *       reutilizada em todas as aberturas. Ideal para telas principais,
+     *       dashboards, views estáticas.</li>
+     *   <li>{@code false} — a view é carregada em cada nova "sessão de uso".
+     *       O cache temporário é limpo quando a janela fecha (ou quando
+     *       {@code evictTemporary} é chamado explicitamente). Ideal para
+     *       formulários que precisam de estado limpo a cada abertura.</li>
+     * </ul>
+     *
+     * <p><b>Nota:</b> não confundir com {@code @FloatingWindow.singleton}, que
+     * controla quantas janelas podem estar abertas em simultâneo. Este campo
+     * controla <b>como a view é carregada</b>, não como é exibida.</p>
+     */
+    boolean singleton() default true;
 }

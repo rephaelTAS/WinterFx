@@ -20,10 +20,9 @@ package com.ossobo.winterfx.notifications.handler;
 
 import com.ossobo.winterfx.notifications.NotificationManager;
 import com.ossobo.winterfx.notifications.anotations.OnException;
+import com.ossobo.winterfx.runtime.handler.AnnotationContext;
 
 import java.lang.annotation.Annotation;// Nos handlers de notificação:
-import com.ossobo.winterfx.runtime.handler.AnnotationHandler;
-import com.ossobo.winterfx.runtime.handler.AnnotationContext;
 
 /**
  * Handler para {@code @OnException} com processamento de exceção e execução condicional AFTER.

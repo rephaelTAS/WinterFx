@@ -1,9 +1,10 @@
-// WinterApplication.java v20.3 - 2026-09-02
-// FIX 1: initPropertiesConfig() retorna ConfigurationManager (antes: void → erro de compilação)
-// FIX 2: removido diContainer.register() de dentro de initPropertiesConfig() (diContainer ainda não existia → NPE)
-// FIX 3: registro do ConfigurationManager centralizado em initializeDiContainer()
+// WinterApplication.java v20.4 - 2026-10-22
+// Novo: CacheManager criado em initializeCacheManager() (fase 0.55).
+// StageManager e ApiDispatcher recebem-no.
+// FIX: showInitialView respeita -1 (FXML decide tamanho).
 package com.ossobo.winterfx.bootstrap;
 
+import com.ossobo.winterfx.cache.CacheManager;
 import com.ossobo.winterfx.di.DiContainer;
 import com.ossobo.winterfx.di.configuration.ConfigurationManager;
 import com.ossobo.winterfx.di.configuration.PropertySourceProcessor;
@@ -14,7 +15,7 @@ import com.ossobo.winterfx.imagemanager.handler.SwapImageHandler;
 import com.ossobo.winterfx.notifications.NotificationManager;
 import com.ossobo.winterfx.notifications.handler.*;
 import com.ossobo.winterfx.resources.ResourceModule;
-import com.ossobo.winterfx.resources.descriptor.ViewDescriptor;
+import com.ossobo.winterfx.router.processor.ApiDispatcher;
 import com.ossobo.winterfx.runtime.AnnotationBeanPostProcessor;
 import com.ossobo.winterfx.runtime.HandlerRegistry;
 import com.ossobo.winterfx.runtime.WinterFXProxyFactory;
@@ -24,10 +25,9 @@ import com.ossobo.winterfx.scanner.ScannerEngine;
 import com.ossobo.winterfx.scanner.registry.BeanRegistry;
 import com.ossobo.winterfx.scanner.registry.ResourceRegistry;
 import com.ossobo.winterfx.sound.SoundManager;
-import com.ossobo.winterfx.router.processor.ApiDispatcher;
-import com.ossobo.winterfx.view.controller.GetControllerInjector;
 import com.ossobo.winterfx.view.StageManager;
 import com.ossobo.winterfx.view.alert.AlertManager;
+import com.ossobo.winterfx.view.controller.GetControllerInjector;
 import com.ossobo.winterfx.view.design.StyleManager;
 import com.ossobo.winterfx.view.floatingwindow.FloatingWindowManager;
 import com.ossobo.winterfx.view.floatingwindow.FloatingWindowResourceInjector;
@@ -36,8 +36,6 @@ import com.ossobo.winterfx.view.handler.SwapFxmlHandler;
 import com.ossobo.winterfx.view.injection.ViewCompositionInjector;
 import com.ossobo.winterfx.view.injection.ViewState;
 import com.ossobo.winterfx.view.lifecycle.ViewStateDestroyer;
-import com.ossobo.winterfx.view.loader.FXMLService;
-
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -54,13 +52,12 @@ import java.util.function.Consumer;
  *   <li><b>Forma 2 (SplashScreen):</b> {@link #runWithSplash(Class, Consumer)} - Com progresso</li>
  * </ul>
  *
- * @version 20.3 (02/09/2026) - initPropertiesConfig() retorna ConfigurationManager;
- *                              registro no DI centralizado em initializeDiContainer()
+ * @version 20.4 (22/10/2026) - CacheManager centralizado; showInitialView respeita -1
  */
 public final class WinterApplication {
 
     private static final System.Logger LOGGER = System.getLogger(WinterApplication.class.getName());
-    private static final String VERSION = "20.3";
+    private static final String VERSION = "20.4";
     private static volatile WinterApplication INSTANCE;
 
     // ==================== SUBSISTEMAS ====================
@@ -69,6 +66,7 @@ public final class WinterApplication {
     private BeanRegistry beanRegistry;
     private ResourceRegistry resourceRegistry;
     private ResourceModule resourceModule;
+    private CacheManager cacheManager;
     private StageManager stageManager;
     private ApiDispatcher apiDispatcher;
     private ImageManager imageManager;
@@ -93,7 +91,7 @@ public final class WinterApplication {
 
     private boolean initialized = false;
     private Stage primaryStage;
-    private String[] scanPackages = {"com.ossobo"};
+    private String[] scanPackages = {"com.com.ossobo"};
     private String mainViewId = "main";
     private boolean enableDiagnostics = false;
 
@@ -149,7 +147,7 @@ public final class WinterApplication {
 
     public WinterApplication withScanPackages(String... packages) {
         this.scanPackages = (packages != null && packages.length > 0 && !packages[0].trim().isEmpty())
-                ? packages : new String[]{"com.ossobo"};
+                ? packages : new String[]{"com.com.ossobo"};
         return this;
     }
 
@@ -192,14 +190,17 @@ public final class WinterApplication {
             if (progressCallback != null) progressCallback.accept(0.20);
             initializeResourceModule();
 
-            // Fase 0.25: propriedades carregadas ANTES do DiContainer e de qualquer bean
             if (progressCallback != null) progressCallback.accept(0.25);
             initializeDiContainer();
 
-            if (progressCallback != null) progressCallback.accept(0.35);
-            initializeImageManager();
+            // CacheManager antes do StageManager — StageManager delega-lhe o cache
+            if (progressCallback != null) progressCallback.accept(0.40);
+            initializeCacheManager();
 
             if (progressCallback != null) progressCallback.accept(0.45);
+            initializeImageManager();
+
+            if (progressCallback != null) progressCallback.accept(0.50);
             initializeSoundManager();
 
             if (progressCallback != null) progressCallback.accept(0.55);
@@ -217,7 +218,7 @@ public final class WinterApplication {
             if (progressCallback != null) progressCallback.accept(0.90);
             initializeInterceptionSystem();
 
-            // ApiDispatcher por último, quando todos os beans já existem
+            // ApiDispatcher por último — popula o RoutsCache do CacheManager
             if (progressCallback != null) progressCallback.accept(0.95);
             initializeApiDispatcher();
 
@@ -255,26 +256,13 @@ public final class WinterApplication {
                 resourceModule.getResourceCount());
     }
 
-    /**
-     * Inicializa o DiContainer com as propriedades carregadas.
-     *
-     * <p>ORDEM CRÍTICA (contrato do sistema de propriedades):</p>
-     * <ol>
-     *   <li>initPropertiesConfig() → carrega @PropertySource (SEM tocar no container)</li>
-     *   <li>DiContainer.initialize() → recebe o ConfigurationManager já populado</li>
-     *   <li>Registro do ConfigurationManager como bean (AGORA o container existe)</li>
-     * </ol>
-     */
     private void initializeDiContainer() {
-        // 1. PRIMEIRO: carrega as propriedades (não depende do container)
         ConfigurationManager configManager = initPropertiesConfig();
         EventBus eventBus = new EventBus();
 
-        // 2. DEPOIS: inicializa o DiContainer com o ConfigurationManager populado
         DiContainer.initialize(beanRegistry, resourceRegistry, configManager);
         diContainer = DiContainer.getInstance();
 
-        // 3. AGORA SIM: registra os beans de infraestrutura
         diContainer.register(ResourceModule.class, resourceModule);
         diContainer.register(ConfigurationManager.class, configManager);
         diContainer.register(EventBus.class, eventBus);
@@ -284,33 +272,28 @@ public final class WinterApplication {
                 configManager.getPropertyCount());
     }
 
-    /**
-     * Carrega as propriedades do sistema.
-     *
-     * <p>FIX v20.3: este método NÃO acessa o diContainer (ainda inexistente)
-     * e RETORNA o ConfigurationManager para o chamador registrá-lo.</p>
-     *
-     * <p>ORDEM INTERNA: apenas processPropertySources(). NÃO chamar
-     * loadDefaultProperties() antes — os defaults manuais escritos antes do
-     * arquivo bloqueariam as mesmas chaves (semântica "primeiro definido
-     * vence") e o application.properties viraria papel morto. Defaults
-     * pertencem ao placeholder: ${chave:default}.</p>
-     *
-     * @return ConfigurationManager populado e pronto para injeção
-     */
     private ConfigurationManager initPropertiesConfig() {
         LOGGER.log(System.Logger.Level.INFO, "📝 Inicializando ConfigurationManager...");
 
-        // System properties + env vars já entram no construtor (maior precedência)
         ConfigurationManager configManager = new ConfigurationManager();
-
         PropertySourceProcessor processor = new PropertySourceProcessor(configManager);
-
-        // ÚNICO passo de carga: @PropertySource nas classes escaneadas
         processor.processPropertySources(beanRegistry);
 
         LOGGER.log(System.Logger.Level.INFO, "✅ Sistema de propriedades inicializado");
         return configManager;
+    }
+
+    /**
+     * Cria o CacheManager centralizado. Precisa de existir ANTES do StageManager
+     * (que delega o cache de views) e do ApiDispatcher (que popula o RoutsCache).
+     */
+    private void initializeCacheManager() {
+        this.viewStateDestroyer = new ViewStateDestroyer();
+        this.cacheManager = new CacheManager(viewStateDestroyer);
+
+        registerIfAbsent(CacheManager.class, cacheManager);
+
+        LOGGER.log(System.Logger.Level.DEBUG, "CacheManager inicializado");
     }
 
     private void initializeApiDispatcher() {
@@ -355,10 +338,10 @@ public final class WinterApplication {
 
     private void initializeStageManager() {
         styleManager = new StyleManager();
-        viewStateDestroyer = new ViewStateDestroyer();
         viewState = new ViewState();
 
-        stageManager = new StageManager(resourceModule, diContainer, styleManager, viewStateDestroyer);
+        stageManager = new StageManager(
+                resourceModule, diContainer, styleManager, viewStateDestroyer, cacheManager);
 
         if (primaryStage != null) {
             stageManager.setPrimaryStage(primaryStage);
@@ -418,9 +401,6 @@ public final class WinterApplication {
     // REGISTRO SEGURO
     // ============================================================
 
-    /**
-     * Registra um bean no DiContainer apenas se ele ainda não existir.
-     */
     private <T> void registerIfAbsent(Class<T> type, T instance) {
         try {
             if (diContainer.isBeanCached(type)) {
@@ -430,8 +410,6 @@ public final class WinterApplication {
                 return;
             }
         } catch (Exception e) {
-            // FIX v20.3: log antes de prosseguir — falha na verificação não
-            // deve esconder um problema real do container
             LOGGER.log(System.Logger.Level.DEBUG,
                     "Não foi possível verificar cache para {0}: {1}",
                     type.getName(), e.getMessage());
@@ -459,6 +437,12 @@ public final class WinterApplication {
         showInitialView(initialViewId);
     }
 
+    /**
+     * Exibe a view principal.
+     *
+     * <p><b>Tamanho:</b> respeita {@code descriptor.width()/height()} se forem
+     * positivos; caso contrário, o FXML manda ({@code sizeToScene()}).</p>
+     */
     private void showInitialView(String viewId) {
         if (!resourceModule.exists(viewId)) {
             throw new RuntimeException("View não registrada: '" + viewId + "'");
@@ -467,15 +451,28 @@ public final class WinterApplication {
         var descriptor = resourceModule.requireView(viewId);
         var loadedView = stageManager.loadView(viewId);
 
-        var width = descriptor.width() > 0 ? descriptor.width() : 900;
-        var height = descriptor.height() > 0 ? descriptor.height() : 600;
-        var scene = new Scene(loadedView.root(), width, height);
+        double w = descriptor.width();
+        double h = descriptor.height();
+
+        Scene scene;
+        if (w > 0 && h > 0) {
+            scene = new Scene(loadedView.root(), w, h);
+        } else {
+            scene = new Scene(loadedView.root());
+        }
 
         primaryStage.setTitle(descriptor.title() != null ? descriptor.title() : "WinterFX App");
         primaryStage.setScene(scene);
+
+        if (w <= 0 || h <= 0) {
+            primaryStage.sizeToScene();
+        }
+
         primaryStage.show();
 
-        LOGGER.log(System.Logger.Level.INFO, "View principal exibida: {0}", viewId);
+        LOGGER.log(System.Logger.Level.INFO,
+                "View principal exibida: {0} ({1}x{2})",
+                viewId, w > 0 ? w : "FXML", h > 0 ? h : "FXML");
     }
 
     // ==================== PROCESSAMENTO DE BEANS ====================
@@ -509,6 +506,7 @@ public final class WinterApplication {
     public StageManager getStageManager() { return stageManager; }
     public ResourceRegistry getResourceRegistry() { return resourceRegistry; }
     public ResourceModule getResourceModule() { return resourceModule; }
+    public CacheManager getCacheManager() { return cacheManager; }
     public DiContainer getDiContainer() { return diContainer; }
     public ApiDispatcher getApiDispatcher() { return apiDispatcher; }
     public BeanRegistry getBeanRegistry() { return beanRegistry; }
@@ -540,6 +538,7 @@ public final class WinterApplication {
         if (stageManager != null) stageManager.closeAllStages();
         if (imageManager != null) imageManager.clearCache();
         if (handlerRegistry != null) handlerRegistry.clearCache();
+        if (cacheManager != null) cacheManager.clear();
         if (diContainer != null) diContainer.close();
         if (soundManager != null) soundManager.stopAll();
 
@@ -561,6 +560,13 @@ public final class WinterApplication {
         LOGGER.log(System.Logger.Level.INFO, "Resources: {0}", resourceRegistry != null ? resourceRegistry.count() : 0);
         LOGGER.log(System.Logger.Level.INFO, "ResourceModule: {0}", resourceModule != null ? resourceModule.getResourceCount() : 0);
         LOGGER.log(System.Logger.Level.INFO, "Handlers: {0}", handlerRegistry != null ? handlerRegistry.size() : 0);
+        if (cacheManager != null) {
+            LOGGER.log(System.Logger.Level.INFO, "Cache: permanente={0}, temporário={1}, descriptors={2}, rotas={3}",
+                    cacheManager.permanentViews().size(),
+                    cacheManager.temporaryViews().size(),
+                    cacheManager.descriptors().descriptorCount(),
+                    cacheManager.routes().size());
+        }
         LOGGER.log(System.Logger.Level.INFO, "=============================");
     }
 }

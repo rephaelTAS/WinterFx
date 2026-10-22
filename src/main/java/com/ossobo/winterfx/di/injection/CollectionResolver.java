@@ -5,7 +5,6 @@ import com.ossobo.winterfx.di.resolver.DependencyResolver;
 import java.lang.reflect.ParameterizedType;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Resolvedor de coleções para injeção de dependências.

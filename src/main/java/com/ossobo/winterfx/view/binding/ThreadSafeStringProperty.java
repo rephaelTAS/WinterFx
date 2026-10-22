@@ -2,7 +2,6 @@ package com.ossobo.winterfx.view.binding;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.value.ObservableValue;
 
 /**
  * Propriedade reativa que garante Thread-Safety automático no JavaFX.

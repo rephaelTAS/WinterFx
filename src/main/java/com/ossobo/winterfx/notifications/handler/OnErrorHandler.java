@@ -19,10 +19,9 @@ package com.ossobo.winterfx.notifications.handler;
 
 import com.ossobo.winterfx.notifications.NotificationManager;
 import com.ossobo.winterfx.notifications.anotations.OnError;
+import com.ossobo.winterfx.runtime.handler.AnnotationContext;
 
 import java.lang.annotation.Annotation;// Nos handlers de notificação:
-import com.ossobo.winterfx.runtime.handler.AnnotationHandler;
-import com.ossobo.winterfx.runtime.handler.AnnotationContext;
 
 /**
  * Handler para {@code @OnError} com notificação de erro e execução condicional AFTER.

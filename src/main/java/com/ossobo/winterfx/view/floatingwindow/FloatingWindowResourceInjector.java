@@ -1,7 +1,6 @@
 package com.ossobo.winterfx.view.floatingwindow;
 
 import com.ossobo.winterfx.di.injection.DependencyInjector;
-import com.ossobo.winterfx.view.floatingwindow.FloatingWindowManager;
 
 /**
  * FloatingWindowResourceInjector v1.0

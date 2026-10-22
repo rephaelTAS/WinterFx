@@ -3,15 +3,12 @@ package com.ossobo.winterfx.scanner;
 import com.ossobo.winterfx.imagemanager.anotations.RegisterImage;
 import com.ossobo.winterfx.imagemanager.anotations.RegisterImages;
 import com.ossobo.winterfx.notifications.anotations.RegisterNotification;
-import com.ossobo.winterfx.notifications.enums.NotificationType;
 import com.ossobo.winterfx.resources.descriptor.ImageDescriptor;
 import com.ossobo.winterfx.resources.descriptor.ViewDescriptor;
 import com.ossobo.winterfx.resources.enums.AlertType;
-import com.ossobo.winterfx.resources.enums.ResourceType;
+import com.ossobo.winterfx.resources.enums.ModeUse;
 import com.ossobo.winterfx.scanner.registry.ResourceRegistry;
 import com.ossobo.winterfx.view.anotations.RegisterView;
-import com.ossobo.winterfx.resources.enums.ModeUse;
-
 import io.github.classgraph.ScanResult;
 
 import java.net.URI;
@@ -213,6 +210,7 @@ public final class ResourceAnnotationScanner {
                     .authenticated(ann.authenticated())
                     .publishes(publishes.isEmpty() ? null : publishes)
                     .subscribes(subscribes.isEmpty() ? null : subscribes)
+                    .singleton(ann.singleton())
                     .build();
 
             registry.register(descriptor);
@@ -465,11 +463,11 @@ public final class ResourceAnnotationScanner {
      */
     private URL resolveDefaultNotificationFxml(String id) {
         // Caminho absoluto no classpath do módulo do framework
-        String defaultPath = "/com/ossobo/winterfx/notifications/fxmls/" + id + ".fxml";
+        String defaultPath = "/com/com.ossobo/winterfx/notifications/fxmls/" + id + ".fxml";
         URL url = getClass().getResource(defaultPath);
 
         if (url == null) {
-            defaultPath = "/com/ossobo/winterfx/notifications/fxmls/default_notification.fxml";
+            defaultPath = "/com/com.ossobo/winterfx/notifications/fxmls/default_notification.fxml";
             url = getClass().getResource(defaultPath);
         }
 

@@ -1,6 +1,5 @@
 package com.ossobo.winterfx.view.floatingwindow.anotations;
 
-import com.ossobo.winterfx.resources.enums.CssMode;
 import com.ossobo.winterfx.resources.enums.Modality;
 
 import java.lang.annotation.*;

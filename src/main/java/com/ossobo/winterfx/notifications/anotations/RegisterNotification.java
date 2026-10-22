@@ -2,11 +2,7 @@ package com.ossobo.winterfx.notifications.anotations;
 
 import com.ossobo.winterfx.notifications.enums.NotificationPosition;
 import com.ossobo.winterfx.notifications.enums.NotificationType;
-import com.ossobo.winterfx.resources.enums.ResourceOrigin;
-import com.ossobo.winterfx.resources.enums.CssMode;
-import com.ossobo.winterfx.resources.enums.ModeUse;
-import com.ossobo.winterfx.resources.enums.StageStyle;
-import com.ossobo.winterfx.resources.enums.ViewType;
+import com.ossobo.winterfx.resources.enums.*;
 
 import java.lang.annotation.*;
 

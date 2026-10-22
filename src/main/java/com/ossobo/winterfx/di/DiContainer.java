@@ -17,10 +17,11 @@ import com.ossobo.winterfx.scanner.enums.ScopeType;
 import com.ossobo.winterfx.scanner.models.BeanDefinition;
 import com.ossobo.winterfx.scanner.registry.BeanRegistry;
 import com.ossobo.winterfx.scanner.registry.ResourceRegistry;
-
 import javafx.util.Callback;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**

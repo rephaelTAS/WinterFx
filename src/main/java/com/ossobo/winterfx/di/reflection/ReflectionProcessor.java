@@ -3,8 +3,8 @@ package com.ossobo.winterfx.di.reflection;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Utilitário de baixo nível para execução segura de operações de reflexão.

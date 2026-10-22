@@ -50,7 +50,7 @@ public class SwapFxmlHandler implements AnnotationHandler<SwapFxml> {
                 ViewDescriptor descriptor = stageManager.swapFxml(ann.viewId());
                 if (descriptor == null) return;
 
-                Parent view = stageManager.loadViewAsParent(ann.viewId(), descriptor);
+                Parent view = stageManager.loadViewAsParent(ann.viewId());
                 if (view == null) return;
 
                 Field field = findField(target.getClass(), ann.container());

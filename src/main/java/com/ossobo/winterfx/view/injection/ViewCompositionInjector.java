@@ -4,13 +4,12 @@ import com.ossobo.winterfx.di.injection.DependencyInjector;
 import com.ossobo.winterfx.resources.ResourceModule;
 import com.ossobo.winterfx.resources.descriptor.ViewDescriptor;
 import com.ossobo.winterfx.scanner.ReflectionScanner;
+import com.ossobo.winterfx.view.LazyViewProxy;
+import com.ossobo.winterfx.view.StageManager;
 import com.ossobo.winterfx.view.anotations.InjectView;
 import com.ossobo.winterfx.view.callback.ViewLoadedListener;
 import com.ossobo.winterfx.view.controller.WinterFXController;
 import com.ossobo.winterfx.view.loader.LoadedView;
-import com.ossobo.winterfx.view.LazyViewProxy;
-import com.ossobo.winterfx.view.StageManager;
-
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
@@ -18,6 +17,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 
+import java.lang.System.Logger;
 import java.lang.reflect.Field;
 import java.lang.reflect.Proxy;
 import java.util.List;
@@ -25,7 +25,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.lang.System.Logger;
 
 /**
  * ViewCompositionInjector v5.0 — Arquitetura MVVM

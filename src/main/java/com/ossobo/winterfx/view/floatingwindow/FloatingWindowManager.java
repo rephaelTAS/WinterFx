@@ -7,17 +7,16 @@ import com.ossobo.winterfx.resources.ResourceModule;
 import com.ossobo.winterfx.resources.enums.Modality;
 import com.ossobo.winterfx.view.StageManager;
 import com.ossobo.winterfx.view.floatingwindow.anotations.FloatingWindow;
-
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
+import java.lang.System.Logger;
 import java.lang.reflect.Field;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
-import java.lang.System.Logger;
 
 /**
  * 🪟 FloatingWindowManager v10.0 - LAZY

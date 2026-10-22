@@ -35,7 +35,6 @@ module com.ossobo.winterfx {
     exports com.ossobo.winterfx.scanner.registry;
     exports com.ossobo.winterfx.resources.resolver;
     exports com.ossobo.winterfx.resources.guard;
-    exports com.ossobo.winterfx.resources.cache;
     exports com.ossobo.winterfx.view;
     exports com.ossobo.winterfx.view.design;
     exports com.ossobo.winterfx.view.exceptios;
@@ -83,4 +82,9 @@ module com.ossobo.winterfx {
     opens com.ossobo.winterfx.notifications.model to javafx.fxml;
     opens com.ossobo.winterfx.resources.descriptor to javafx.fxml;
     opens com.ossobo.winterfx.view.controller to javafx.fxml;
+    exports com.ossobo.winterfx.cache.resource;
+
+    exports com.ossobo.winterfx.cache;
+    exports com.ossobo.winterfx.cache.view;
+    exports com.ossobo.winterfx.cache.routs;
 }

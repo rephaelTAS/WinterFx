@@ -10,7 +10,6 @@ import com.ossobo.winterfx.di.lifecycle.events.LifecycleEventPublisher;
 import com.ossobo.winterfx.di.lifecycle.interfaces.DependencyLifecycleListener;
 import com.ossobo.winterfx.di.resolver.DependencyResolver;
 import com.ossobo.winterfx.di.scopes.ScopeManager;
-import com.ossobo.winterfx.di.scopes.implementations.SingletonScope;
 import com.ossobo.winterfx.scanner.enums.ScopeType;
 import com.ossobo.winterfx.scanner.models.BeanDefinition;
 import com.ossobo.winterfx.scanner.models.InjectionPoint;

@@ -1,10 +1,10 @@
 package com.ossobo.winterfx.di.scopes;
 
-import com.ossobo.winterfx.scanner.enums.ScopeType;
-import com.ossobo.winterfx.di.scopes.implementations.SingletonScope;
 import com.ossobo.winterfx.di.scopes.implementations.PrototypeScope;
+import com.ossobo.winterfx.di.scopes.implementations.SingletonScope;
 import com.ossobo.winterfx.di.scopes.implementations.ThreadScope;
 import com.ossobo.winterfx.di.scopes.interfaces.ScopeInterface;
+import com.ossobo.winterfx.scanner.enums.ScopeType;
 
 import java.util.Map;
 import java.util.Objects;

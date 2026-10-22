@@ -15,7 +15,12 @@ import java.util.Objects;
  *
  * <p>A view SÓ é carregada quando {@link #show()} é chamado.</p>
  *
- * @version 1.0 (24/08/2026)
+ * <p><b>Cache:</b> a decisão pertence ao {@code @RegisterView.singleton()},
+ * não a este wrapper. Ao fechar, se a view for temporária
+ * ({@code @RegisterView(singleton = false)}), o cache temporário é evictado
+ * para que a próxima abertura crie uma instância nova.</p>
+ *
+ * @version 1.1 (22/10/2026)
  */
 public class StageForFloatingWindow {
 
@@ -93,15 +98,13 @@ public class StageForFloatingWindow {
             return stage;
         }
 
-        // Carrega a view
-        LoadedView<?> loadedView = stageManager.loadFloatingView(viewId, singleton);
-
-        // Busca o descriptor para herdar tamanho/estilo quando a anotação não define
+        // Busca o descriptor ANTES de carregar — vamos precisar dele a seguir
         var descriptor = stageManager.getDescriptor(viewId);
 
-        stage = new Stage();
+        // ✅ Cache decidido pelo ViewDescriptor.singleton() — o StageManager trata
+        LoadedView<?> loadedView = stageManager.loadView(viewId);
 
-        // Estilo: anotação > descriptor > fallback
+        stage = new Stage();
         stage.initStyle(javafx.stage.StageStyle.UNDECORATED);
 
         String stageTitle = (title != null && !title.isEmpty())
@@ -131,17 +134,14 @@ public class StageForFloatingWindow {
         }
         stage.setScene(scene);
 
-        // ✅ Resizable/alwaysOnTop/centered: anotação vence, descriptor como fallback
         stage.setResizable(resizable);
         stage.setAlwaysOnTop(alwaysOnTop || descriptor.alwaysOnTop());
 
-        // ✅ Aplica min/max do descriptor (se existirem)
         if (descriptor.minWidth()  > 0) stage.setMinWidth(descriptor.minWidth());
         if (descriptor.minHeight() > 0) stage.setMinHeight(descriptor.minHeight());
         if (descriptor.maxWidth()  > 0) stage.setMaxWidth(descriptor.maxWidth());
         if (descriptor.maxHeight() > 0) stage.setMaxHeight(descriptor.maxHeight());
 
-        // ✅ Se ninguém definiu tamanho, deixa o FXML mandar
         if (w <= 0 || h <= 0) {
             stage.sizeToScene();
         }
@@ -150,7 +150,6 @@ public class StageForFloatingWindow {
             stage.centerOnScreen();
         }
 
-        // autoClose, modal stack, registerWindow, autoOpen — igual antes
         if (autoClose) {
             stage.focusedProperty().addListener((obs, oldVal, newVal) -> {
                 if (!newVal && stage.isShowing()) stage.close();
@@ -161,14 +160,20 @@ public class StageForFloatingWindow {
             stage.setOnShown(e -> manager.pushModalStack(stage));
         }
 
+        // ✅ Ao fechar: limpa pilha modal + cache temporário (se view é temporária)
+        final boolean isTemporary = !descriptor.singleton();
+        final String key = singleton ? viewId : manager.generateKey(viewId);
+
         stage.setOnHidden(e -> {
             manager.popModalStack(stage);
-            if (singleton) manager.unregisterWindow(viewId);
+            manager.unregisterWindow(key);
+
+            if (isTemporary) {
+                stageManager.evictTemporary(viewId);
+            }
         });
 
-        String key = singleton ? viewId : manager.generateKey(viewId);
         manager.registerWindow(key, stage);
-
         loaded = true;
 
         if (autoOpen) stage.show();

@@ -1,6 +1,6 @@
 package com.ossobo.winterfx.resources;
 
-import com.ossobo.winterfx.resources.cache.ResourceCache;
+import com.ossobo.winterfx.cache.resource.ResourceCache;
 import com.ossobo.winterfx.resources.descriptor.ImageDescriptor;
 import com.ossobo.winterfx.resources.descriptor.ResourceDescriptor;
 import com.ossobo.winterfx.resources.descriptor.ViewDescriptor;
@@ -198,7 +198,7 @@ public final class ResourceModule {
      * @param <T> Tipo do recurso
      * @return Recurso cacheado ou recém-carregado
      */
-    public <T> java.lang.Object getFromCache(String key, java.util.function.Function<String, java.lang.Object> loader) {
+    public <T> Object getFromCache(String key, java.util.function.Function<String, Object> loader) {
         return cache.getOrCompute(key, loader);
     }
 

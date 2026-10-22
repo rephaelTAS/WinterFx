@@ -9,8 +9,6 @@ import com.ossobo.winterfx.scanner.ReflectionScanner;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-import java.lang.reflect.Field;
-import java.util.List;
 import java.util.Objects;
 
 /**

@@ -2,9 +2,7 @@
 // Totalmente desacoplado - Não busca nada, apenas reproduz o que recebe
 package com.ossobo.winterfx.sound;
 
-import com.ossobo.winterfx.anotations.Component;
 import com.ossobo.winterfx.sound.enums.SoundType;
-
 import javafx.application.Platform;
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
@@ -67,10 +65,10 @@ public final class SoundManager {
 
     /**
      * Pré-carrega um som padrão do framework.
-     * Os sons devem estar em: /com/ossobo/winterfx/sounds/{id}.mp3
+     * Os sons devem estar em: /com/com.ossobo/winterfx/sounds/{id}.mp3
      */
     private void preloadSound(SoundType type) {
-        String path = "/com/ossobo/winterfx/sounds/" + type.getSoundId() + ".mp3";
+        String path = "/com/com.ossobo/winterfx/sounds/" + type.getSoundId() + ".mp3";
         URL url = getClass().getResource(path);
 
         if (url != null) {

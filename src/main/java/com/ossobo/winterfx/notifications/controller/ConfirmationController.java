@@ -9,7 +9,6 @@ import com.ossobo.winterfx.notifications.enums.NotificationType;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 

@@ -1,7 +1,6 @@
 package com.ossobo.winterfx.di.lifecycle.listener;
 
 import com.ossobo.winterfx.di.lifecycle.interfaces.DependencyLifecycleListener;
-import com.ossobo.winterfx.di.lifecycle.interfaces.DependencyLifecycleListener.LifecycleEventType;
 
 import java.util.Set;
 

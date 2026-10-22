@@ -6,10 +6,10 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.ButtonBase;
 
+import java.lang.System.Logger;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Map;
-import java.lang.System.Logger;
 
 /**
  * RebindButtonsService v4.0 - Híbrido (Namespace + Lookup)

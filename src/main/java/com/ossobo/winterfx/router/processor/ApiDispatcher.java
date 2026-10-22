@@ -1,73 +1,41 @@
+// ApiDispatcher.java v8.2 - 2026-10-22
+// RouteSupport chamado antes de invocar o handler. Registra por prefixo.
 package com.ossobo.winterfx.router.processor;
 
-import com.ossobo.winterfx.anotations.DeleteMapping;
-import com.ossobo.winterfx.anotations.ExecMapping;
-import com.ossobo.winterfx.anotations.GetMapping;
-import com.ossobo.winterfx.anotations.PutMapping;
-import com.ossobo.winterfx.anotations.RequestMapping;
-import com.ossobo.winterfx.anotations.UI;
-import com.ossobo.winterfx.anotations.UiMapping;
+import com.ossobo.winterfx.anotations.*;
+import com.ossobo.winterfx.bootstrap.WinterApplication;
+import com.ossobo.winterfx.cache.routs.RoutsCache;
 import com.ossobo.winterfx.di.DiContainer;
+import com.ossobo.winterfx.router.RouteSupport;
 import com.ossobo.winterfx.router.model.*;
+import com.ossobo.winterfx.view.anotations.RegisterView;
 import javafx.application.Platform;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.EnumMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /**
- * ApiDispatcher v7.0 — Despachante central com 5 namespaces,
- * COMPARTILHAMENTO CONTROLADO de rotas e CONTRATO FORTE do envelope.
+ * ApiDispatcher v8.2 — Despachante central com 5 namespaces.
  *
- * <h2>Contrato de retorno</h2>
- * Todo despacho ({@code dispatchGet/put/delete/exec/ui}) devolve {@link ResponseData}.
- * A garantia vem do boot: {@link #validateHandlerMethod} rejeita handlers com outro
- * retorno, e o {@link #invoke} (único ponto de reflexão) rejeita {@code return null}.
- * Cast na view: NENHUM.
+ * <p><b>Novo em v8.2:</b> chama {@link RouteSupport#ensureReadyFor(String)}
+ * antes de invocar qualquer handler — a view é carregada (sem mostrar) se
+ * ainda não estiver pronta.</p>
  *
- * <h2>Estrutura interna</h2>
- * <pre>
- * routes: Map&lt;path, EnumMap&lt;RouteType, RouteHandler&gt;&gt;
- *
- * "/livros/exportar-csv" ──┬── GET     → LivroController#exportarCsv
- *                          ├── EXECUTE → LivroController#exportarCsv   (mesmo método!)
- *                          └── UI      → (se anotado)
- * </pre>
- *
- * <h2>Regras de segurança</h2>
- * <ul>
- *   <li>O lookup NUNCA cruza verbos: {@code Rotas.get()} consulta somente o canal GET.</li>
- *   <li>{GET, PUT, DELETE} são mutuamente exclusivos NA MESMA ROTA — mistura falha no boot.</li>
- *   <li>{EXEC, UI} combinam livremente com qualquer verbo (semântica própria).</li>
- *   <li>Rotas UI (e rotas que injetam {@code @UI}) exigem a JavaFX Application Thread —
- *       verificação pré-computada NO REGISTRO (não re-escaneada a cada despacho).</li>
- *   <li>{@code setAccessible(true)} resolvido uma única vez no registro.</li>
- *   <li>Binding de parâmetros lança {@link RouteBindingException} — nunca um
- *       {@code IllegalArgumentException} que disfarce erro do controller como erro de rota.</li>
- * </ul>
+ * @version 8.2 (22/10/2026)
  */
 public class ApiDispatcher {
 
     private static final System.Logger LOGGER = System.getLogger(ApiDispatcher.class.getName());
 
-    /** Verbos de dados — mutuamente exclusivos entre si na mesma rota. */
     private static final Set<RouteType> DATA_VERBS =
             Set.of(RouteType.GET, RouteType.PUT, RouteType.DELETE);
 
-    /** Tradução centralizada: anotação → canal. Único ponto de verdade. */
     private static final List<Map.Entry<Class<? extends Annotation>, RouteType>> MAPPINGS = List.of(
             Map.entry(GetMapping.class,    RouteType.GET),
             Map.entry(PutMapping.class,    RouteType.PUT),
@@ -76,18 +44,7 @@ public class ApiDispatcher {
             Map.entry(UiMapping.class,     RouteType.UI)
     );
 
-    /**
-     * Tabela de rotas: para cada caminho canônico, um submapa por verbo.
-     * Permite "/x/y" existir simultaneamente em GET + EXEC + UI, com cada
-     * canal fisicamente isolado.
-     */
     private final Map<String, EnumMap<RouteType, RouteHandler>> routes = new ConcurrentHashMap<>();
-
-    /**
-     * Handlers que exigem a JavaFX Application Thread, computados NO REGISTRO:
-     * canal UI, ou qualquer parâmetro anotado com {@code @UI}.
-     * Consulta em O(1) no despacho — sem re-escanear anotações.
-     */
     private final Set<RouteHandler> fxThreadHandlers = ConcurrentHashMap.newKeySet();
 
     private final DiContainer container;
@@ -96,7 +53,7 @@ public class ApiDispatcher {
     private static final Object[] NO_ARGS = {};
 
     public ApiDispatcher(DiContainer container) {
-        this.container = container;
+        this.container = Objects.requireNonNull(container, "container não pode ser null");
         this.resolvers = List.of(
                 new RouteVarResolver(),
                 new PayloadResolver(),
@@ -107,44 +64,57 @@ public class ApiDispatcher {
     }
 
     // =====================================================================
-    // REGISTRO (fail-fast + pré-computação)
+    // REGISTRO
     // =====================================================================
 
     private void scanControllers() {
+        var routsCache = WinterApplication.getInstance().getCacheManager().routes();
+
         for (var definition : container.getBeanRegistry().getAllDefinitions()) {
             var clazz = definition.type();
             if (clazz.isAnnotationPresent(RequestMapping.class)) {
-                register(container.getBean(clazz));
+                register(container.getBean(clazz), routsCache);
             }
         }
 
         LOGGER.log(System.Logger.Level.INFO,
-                "WinterFX Router iniciado — {0} registro(s): get={1}, put={2}, delete={3}, exec={4}, ui={5}",
+                "WinterFX Router iniciado — {0} registro(s): get={1}, put={2}, delete={3}, exec={4}, ui={5}; routsCache={6}",
                 entryCount(),
                 count(RouteType.GET), count(RouteType.PUT), count(RouteType.DELETE),
-                count(RouteType.EXECUTE), count(RouteType.UI));
+                count(RouteType.EXECUTE), count(RouteType.UI),
+                routsCache.size());
     }
 
-    private void register(Object bean) {
+    private void register(Object bean, RoutsCache routsCache) {
         var clazz = bean.getClass();
-        var prefix = clazz.getAnnotation(RequestMapping.class).value();
+        var requestMapping = clazz.getAnnotation(RequestMapping.class);
+        var registerView = clazz.getAnnotation(RegisterView.class);
+        var prefix = requestMapping.value();
 
+        final String classViewId = (registerView != null) ? registerView.id() : null;
+
+        // ============ RoutsCache: registo UMA vez por classe, pelo prefixo ============
+        String canonicalPrefix = trimSlashes(prefix);
+        if (!canonicalPrefix.isEmpty()) {
+            if (classViewId != null) {
+                boolean singleton = resolveSingleton(classViewId);
+                routsCache.markHasView(canonicalPrefix, classViewId, singleton);
+            } else {
+                routsCache.markNoView(canonicalPrefix);
+            }
+        }
+
+        // ============ Registo de rotas ============
         for (var method : findAnnotatedMethods(clazz)) {
             validateHandlerMethod(clazz, method);
-            validateVerbCompatibility(clazz, method);   // ★ regra GET/PUT/DELETE por método
+            validateVerbCompatibility(clazz, method);
 
             var handler = new RouteHandler(bean, method);
-
-            // Acessibilidade resolvida UMA VEZ (não a cada despacho)
             handler.method().setAccessible(true);
 
-            // FX Thread exigida se o canal for UI OU se qualquer parâmetro injeta @UI.
-            // Computado UMA vez por método (não por despacho).
             var hasUiParam = Arrays.stream(method.getParameters())
                     .anyMatch(p -> p.isAnnotationPresent(UI.class));
 
-            // ★ CADA anotação presente gera SEU PRÓPRIO registro —
-            //   permitindo o compartilhamento: @GetMapping + @ExecMapping no mesmo método.
             for (var mapping : MAPPINGS) {
                 if (!method.isAnnotationPresent(mapping.getKey())) continue;
 
@@ -160,10 +130,20 @@ public class ApiDispatcher {
         }
     }
 
-    /**
-     * Regra por MÉTODO: nunca misturar dois verbos de dados no mesmo handler
-     * (evita acoplamento indevido e encoraja telas/ações separadas).
-     */
+    private boolean resolveSingleton(String viewId) {
+        try {
+            var descriptor = WinterApplication.getInstance()
+                    .getStageManager()
+                    .getDescriptor(viewId);
+            return descriptor.singleton();
+        } catch (Exception e) {
+            LOGGER.log(System.Logger.Level.DEBUG,
+                    "Não foi possível resolver singleton para {0}: {1}",
+                    viewId, e.getMessage());
+            return true; // default seguro
+        }
+    }
+
     private void validateVerbCompatibility(Class<?> clazz, Method method) {
         var dataVerbsFound = new ArrayList<String>();
 
@@ -179,12 +159,6 @@ public class ApiDispatcher {
         }
     }
 
-    /**
-     * Insere um registro validando DUAS regras:
-     * 1. (path, verbo) duplicado → conflito explícito com nome dos métodos;
-     * 2. Mistura de DATA_VERBS (GET/PUT/DELETE) no mesmo path → bloqueada,
-     *    independente de estarem no mesmo método ou em métodos diferentes.
-     */
     private void addRoute(String path, RouteType type, RouteHandler handler, Class<?> clazz) {
         var verbMap = routes.computeIfAbsent(path, k -> new EnumMap<>(RouteType.class));
 
@@ -225,7 +199,6 @@ public class ApiDispatcher {
         }
     }
 
-    /** Varre a hierarquia de classes, deduplicando overrides. */
     private List<Method> findAnnotatedMethods(Class<?> clazz) {
         var found = new ArrayList<Method>();
         var seenSignatures = new HashSet<String>();
@@ -243,7 +216,7 @@ public class ApiDispatcher {
     }
 
     // =====================================================================
-    // DESPACHO — UM MÉTODO PÚBLICO POR CANAL (contrato: sempre ResponseData)
+    // DESPACHO
     // =====================================================================
 
     public ResponseData dispatchGet(String rota, Map<String, Object> params)    { return executeStrict(RouteType.GET, rota, params); }
@@ -251,10 +224,6 @@ public class ApiDispatcher {
     public ResponseData dispatchDelete(String rota, Map<String, Object> params) { return executeStrict(RouteType.DELETE, rota, params); }
     public ResponseData dispatchExec(String rota, Map<String, Object> params)   { return executeStrict(RouteType.EXECUTE, rota, params); }
 
-    /**
-     * Canal UI: transporte de componentes visuais entre pontos distintos
-     * da aplicação. Exige obrigatoriamente a JavaFX Application Thread.
-     */
     public ResponseData dispatchUi(String rota, Map<String, Object> params) {
         if (!Platform.isFxApplicationThread()) {
             throw new IllegalStateException(String.format(
@@ -265,16 +234,11 @@ public class ApiDispatcher {
         return executeStrict(RouteType.UI, rota, params);
     }
 
-    /** Atalhos sem parâmetros. */
     public ResponseData dispatchGet(String rota)    { return dispatchGet(rota, Map.of()); }
     public ResponseData dispatchPut(String rota)    { return dispatchPut(rota, Map.of()); }
     public ResponseData dispatchDelete(String rota) { return dispatchDelete(rota, Map.of()); }
     public ResponseData dispatchExec(String rota)   { return dispatchExec(rota, Map.of()); }
     public ResponseData dispatchUi(String rota)     { return dispatchUi(rota, Map.of()); }
-
-    // =====================================================================
-    // DESPACHO POSICIONAL (legado — prefira Params)
-    // =====================================================================
 
     public ResponseData dispatchGet(String rota, Object... positionalArgs)     { return positional(RouteType.GET, rota, positionalArgs); }
     public ResponseData dispatchPut(String rota, Object... positionalArgs)     { return positional(RouteType.PUT, rota, positionalArgs); }
@@ -285,6 +249,10 @@ public class ApiDispatcher {
     private ResponseData positional(RouteType type, String rota, Object[] args) {
         var handler = lookup(type, rota);
         if (handler == null) return missing(type, rota);
+
+        // ✅ Garante view carregada antes de invocar
+        RouteSupport.ensureReadyFor(rota);
+
         ensureUiThreadRule(handler, type, rota);
         return invoke(handler, args == null ? NO_ARGS : args, type, rota);
     }
@@ -299,6 +267,9 @@ public class ApiDispatcher {
         var handler = lookup(type, rota);
         if (handler == null) return missing(type, rota);
 
+        // ✅ Garante view carregada antes de invocar
+        RouteSupport.ensureReadyFor(rota);
+
         ensureUiThreadRule(handler, type, rota);
 
         var request = new RouteRequest(canonicalize(rota), tolerantCopy(params));
@@ -306,19 +277,11 @@ public class ApiDispatcher {
         return invoke(handler, resolvedArgs, type, rota);
     }
 
-    /**
-     * Lookup ESTRICTO por canal: entra no submapa do path e lê APENAS
-     * a entrada do verbo solicitado. Um canal jamais enxerga o outro.
-     */
     private RouteHandler lookup(RouteType type, String rota) {
         var verbMap = routes.get(canonicalize(rota));
         return (verbMap == null) ? null : verbMap.get(type);
     }
 
-    /**
-     * Regra da FX Thread — decisão JÁ COMPUTADA no registro ({@link #fxThreadHandlers}).
-     * Cobre: rota do canal UI, e qualquer handler que injete parâmetro {@code @UI}.
-     */
     private void ensureUiThreadRule(RouteHandler handler, RouteType type, String rota) {
         if (!fxThreadHandlers.contains(handler)) return;
 
@@ -331,20 +294,10 @@ public class ApiDispatcher {
         }
     }
 
-    /**
-     * Rota inexistente. Retorna erro no envelope (comportamento mantido por
-     * compatibilidade). Nota: alternativamente pode lançar exceção — rota
-     * inexistente é typo, e typo é bug de programação, não erro de negócio.
-     */
     private ResponseData missing(RouteType type, String rota) {
         return ResponseData.error("Rota inexistente [" + type + "]: " + canonicalize(rota));
     }
 
-    /**
-     * ÚNICO ponto de reflexão da cadeia. O cast para ResponseData vive aqui —
-     * e nunca mais na view. Um handler que faz {@code return null} falha aqui
-     * com a assinatura do método na mensagem, em vez de entregar null à view.
-     */
     private ResponseData invoke(RouteHandler handler, Object[] args, RouteType type, String rota) {
         try {
             var result = (ResponseData) handler.method().invoke(handler.bean(), args);
@@ -365,11 +318,6 @@ public class ApiDispatcher {
         }
     }
 
-    /**
-     * Binding via resolvers. Erro de parâmetro lança {@link RouteBindingException}
-     * (não-checked, com contexto completo) — propagando sem catch intermediário
-     * que pudesse re-rotular uma exceção do controller como erro de binding.
-     */
     private Object[] resolveArgs(RouteHandler handler, RouteRequest request) {
         var method = handler.method();
         var parameters = method.getParameters();
@@ -398,18 +346,9 @@ public class ApiDispatcher {
     }
 
     // =====================================================================
-    // AÇÃO AD-HOC (endurecida)
+    // AÇÃO AD-HOC
     // =====================================================================
 
-    /**
-     * Invoca um método SEM anotação de rota, localizado pelo bean de qualquer
-     * canal. Restrições aplicadas para não furar o modelo de segurança:
-     * <ul>
-     *   <li>respeita a regra da FX Thread (se o bean alvo exige);</li>
-     *   <li>o método alvo DEVE retornar ResponseData (mesmo contrato dos handlers);</li>
-     *   <li>{@code return null} também é rejeitado.</li>
-     * </ul>
-     */
     public ResponseData dispatchAction(String rota, String actionName) {
         Objects.requireNonNull(actionName);
 
@@ -418,6 +357,9 @@ public class ApiDispatcher {
 
         var channel = located.getKey();
         var handler = located.getValue();
+
+        // ✅ Garante view carregada antes de invocar
+        RouteSupport.ensureReadyFor(rota);
 
         ensureUiThreadRule(handler, channel, rota);
 
@@ -453,7 +395,6 @@ public class ApiDispatcher {
         }
     }
 
-    /** Localiza o primeiro registro (qualquer canal) do caminho. */
     private Map.Entry<RouteType, RouteHandler> locateAnyChannel(String rota) {
         var verbMap = routes.get(canonicalize(rota));
         return (verbMap == null || verbMap.isEmpty())
@@ -464,11 +405,6 @@ public class ApiDispatcher {
     // UTILITÁRIOS
     // =====================================================================
 
-    /**
-     * Executa na FX Thread (bloqueante). <b>Atenção:</b> chamar a partir de uma
-     * thread que segure um lock de que a FX Thread dependa causará deadlock —
-     * prefira chamar de threads de fundo "livres" (Task, Service).
-     */
     public static <T> T onFxThread(Supplier<T> action) {
         Objects.requireNonNull(action);
         if (Platform.isFxApplicationThread()) return action.get();
@@ -480,12 +416,13 @@ public class ApiDispatcher {
         return future.join();
     }
 
-    /** Uso interno/testes — limpa a tabela de rotas. */
-    public void clear() { routes.clear(); }
+    public void clear() {
+        routes.clear();
+        fxThreadHandlers.clear();
+    }
 
     public int getRouteCount() { return entryCount(); }
 
-    /** Quantidade de registros em um canal específico. */
     public int count(RouteType type) {
         return routes.values().stream().mapToInt(vm -> vm.containsKey(type) ? 1 : 0).sum();
     }
@@ -494,10 +431,6 @@ public class ApiDispatcher {
         return routes.values().stream().mapToInt(Map::size).sum();
     }
 
-    /**
-     * Diagnóstico: mostra caminhos com TODOS os verbos agrupados,
-     * evidenciando o compartilhamento legítimo (GET+EXEC, etc).
-     */
     public String dumpRoutes() {
         var sb = new StringBuilder("=== WINTERFX ROUTES ===\n");
         routes.entrySet().stream()
@@ -555,7 +488,6 @@ public class ApiDispatcher {
         return r;
     }
 
-    /** Cópia tolerante: aceita null/vazio e não exige imutabilidade da origem. */
     private static Map<String, Object> tolerantCopy(Map<String, Object> source) {
         return (source == null || source.isEmpty()) ? Map.of() : new LinkedHashMap<>(source);
     }
