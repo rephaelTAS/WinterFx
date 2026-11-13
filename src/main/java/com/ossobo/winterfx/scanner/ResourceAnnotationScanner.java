@@ -190,6 +190,7 @@ public final class ResourceAnnotationScanner {
                     .resizable(ann.resizable())
                     .centered(ann.centered())
                     .alwaysOnTop(ann.alwaysOnTop())
+                    .maximized(ann.maximized())
                     .stageStyle(ann.stageStyle())
                     .primaryCss(primaryCssUrl)
                     .additionalCss(additionalCssUrls.isEmpty() ? null : additionalCssUrls)

@@ -175,7 +175,7 @@ public class StageForFloatingWindow {
 
         manager.registerWindow(key, stage);
         loaded = true;
-
+        stage.setMaximized(descriptor.maximized());
         if (autoOpen) stage.show();
 
         return stage;

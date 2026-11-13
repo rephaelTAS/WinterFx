@@ -89,6 +89,7 @@ public class NewSceneHandler implements AnnotationHandler<NewScene> {
                 finalStage.setScene(newScene);
                 finalStage.setTitle(title);
                 if (centered) finalStage.centerOnScreen();
+                if (descriptor.maximized()) finalStage.setMaximized(true);
                 finalStage.show();
             });
 

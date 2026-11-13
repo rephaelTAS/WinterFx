@@ -324,6 +324,7 @@ public class StageManager {
             }
         });
 
+        stage.setMaximized(descriptor.maximized());
         stage.show();
 
         LOGGER.log(Logger.Level.DEBUG,

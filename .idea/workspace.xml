@@ -5,62 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4b04b245-efc6-47d0-b262-4ff50c2f6c7c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/OwnerWindowProvider/OwnerWindowProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/OwnerWindowProvider/OwnerWindowProvider.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/anotations/GetMapping.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/anotations/GetMapping.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/anotations/RequestMapping.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/anotations/RequestMapping.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/anotations/Transactional.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/anotations/Transactional.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/bootstrap/WinterApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/bootstrap/WinterApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/cache/CacheManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/cache/CacheManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/cache/ViewCacheEntry.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/DiContainer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/DiContainer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/injection/CollectionResolver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/injection/CollectionResolver.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/injection/InjectionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/injection/InjectionManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/instantiation/InstanceCreator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/instantiation/InstanceCreator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/lifecycle/listener/LifecycleLogger.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/lifecycle/listener/LifecycleLogger.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/reflection/ReflectionCache.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/reflection/ReflectionCache.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/reflection/ReflectionProcessor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/reflection/ReflectionProcessor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/resolver/DependencyResolver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/resolver/DependencyResolver.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/scopes/ScopeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/di/scopes/ScopeManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/imagemanager/ImageManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/imagemanager/ImageManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/imagemanager/ImageResourceInjector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/imagemanager/ImageResourceInjector.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/imagemanager/image/ImageCache.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/imagemanager/image/ImageCache.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/NotificationManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/NotificationManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/anotations/OnSuccess.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/anotations/OnSuccess.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/anotations/OnWarning.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/anotations/OnWarning.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/anotations/RegisterNotification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/anotations/RegisterNotification.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/controller/ConfirmationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/controller/ConfirmationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/BaseNotificationHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/BaseNotificationHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnErrorHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnErrorHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnInfoHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnInfoHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnSuccessHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnSuccessHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnWarningHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/notifications/handler/OnWarningHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/resources/ResourceModule.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/resources/ResourceModule.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/resources/cache/ResourceCache.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/resources/descriptor/ViewDescriptor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/resources/descriptor/ViewDescriptor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/router/processor/ApiDispatcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/router/processor/ApiDispatcher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/BeanMetadataExtractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/BeanMetadataExtractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/ReflectionScanner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/ReflectionScanner.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/ResourceAnnotationScanner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/ResourceAnnotationScanner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/models/BeanDefinition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/models/BeanDefinition.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/sound/SoundManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/sound/SoundManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/StageManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/StageManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/anotations/NewScene.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/anotations/NewScene.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/anotations/RegisterView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/anotations/RegisterView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/binding/ThreadSafeStringProperty.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/binding/ThreadSafeStringProperty.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/floatingwindow/FloatingWindowManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/floatingwindow/FloatingWindowManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/floatingwindow/FloatingWindowResourceInjector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/floatingwindow/FloatingWindowResourceInjector.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/floatingwindow/StageForFloatingWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/floatingwindow/StageForFloatingWindow.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/floatingwindow/anotations/FloatingWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/floatingwindow/anotations/FloatingWindow.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/handler/SwapFxmlHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/handler/SwapFxmlHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/injection/ViewCompositionInjector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/injection/ViewCompositionInjector.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/loader/FXMLService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/loader/FXMLService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/loader/RebindButtonsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/loader/RebindButtonsService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/handler/NewSceneHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/handler/NewSceneHandler.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,61 +37,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000152753" />
-      <entry key="MS500" value="1.0068701580800818" />
-      <entry key="S2" value="1.4407533559101746" />
-      <entry key="S5" value="2.9943598926512762" />
-      <entry key="S10" value="4.874113551766106" />
-      <entry key="S30" value="9.62980212109488" />
-      <entry key="S60" value="15.02007662190592" />
-      <entry key="M2" value="21.89141641610206" />
-      <entry key="M5" value="30.72079271971127" />
-      <entry key="M10" value="38.69789511100201" />
-      <entry key="M15" value="44.3324190974187" />
-      <entry key="M30" value="53.69165803876978" />
-      <entry key="H1" value="60.685199252319364" />
-      <entry key="H2" value="65.00490322178474" />
-      <entry key="H4" value="67.41121680642203" />
-      <entry key="D1" value="69.55524089465435" />
-      <entry key="W1" value="69.93612892651883" />
+      <entry key="MS100" value="1.7578582832667755" />
+      <entry key="MS500" value="1.952557212311471" />
+      <entry key="S2" value="2.420918078707175" />
+      <entry key="S5" value="3.977801587513223" />
+      <entry key="S10" value="5.860618356459794" />
+      <entry key="S30" value="10.620906405502065" />
+      <entry key="S60" value="16.01313747613766" />
+      <entry key="M2" value="22.88635900919002" />
+      <entry key="M5" value="31.717953646791884" />
+      <entry key="M10" value="39.696106929858765" />
+      <entry key="M15" value="45.331053389952736" />
+      <entry key="M30" value="54.690831017997226" />
+      <entry key="H1" value="61.684731878843984" />
+      <entry key="H2" value="66.00465290023676" />
+      <entry key="H4" value="68.41108701239457" />
+      <entry key="D1" value="70.55521857427871" />
+      <entry key="W1" value="70.93612572043223" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.1490885617359403E-21" />
-      <entry key="MS500" value="6.487400356192342E-5" />
-      <entry key="S2" value="0.08974653191396473" />
-      <entry key="S5" value="0.38124755751655337" />
-      <entry key="S10" value="0.6174524738929736" />
-      <entry key="S30" value="0.8515324024169421" />
-      <entry key="S60" value="0.9227851346374605" />
-      <entry key="M2" value="0.9606522909675782" />
-      <entry key="M5" value="1.000605866764771" />
-      <entry key="M10" value="1.1206399219346168" />
-      <entry key="M15" value="1.2494919085175682" />
-      <entry key="M30" value="1.502136644748003" />
-      <entry key="H1" value="1.7091625948987208" />
-      <entry key="H2" value="1.8422427882693315" />
-      <entry key="H4" value="1.9177677387722765" />
-      <entry key="D1" value="1.9858040829653079" />
-      <entry key="W1" value="1.9979596620163502" />
+      <entry key="MS100" value="8.708462847053855E-22" />
+      <entry key="MS500" value="6.137454714346119E-5" />
+      <entry key="S2" value="0.08851096488840901" />
+      <entry key="S5" value="0.37913932282973783" />
+      <entry key="S10" value="0.6157429031907211" />
+      <entry key="S30" value="0.8507457829231341" />
+      <entry key="S60" value="0.922358815869373" />
+      <entry key="M2" value="0.9604303587981808" />
+      <entry key="M5" value="1.000513395419867" />
+      <entry key="M10" value="1.1205881385709215" />
+      <entry key="M15" value="1.2494534165863165" />
+      <entry key="M30" value="1.502113507108865" />
+      <entry key="H1" value="1.7091494316023683" />
+      <entry key="H2" value="1.8422356941419096" />
+      <entry key="H4" value="1.9177640462888836" />
+      <entry key="D1" value="1.9858034457179559" />
+      <entry key="W1" value="1.9979595704237527" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7791645796650412" />
-      <entry key="MS500" value="0.9567096515127707" />
-      <entry key="S2" value="1.4389897117625683" />
-      <entry key="S5" value="3.21252928886976" />
-      <entry key="S10" value="5.349581121743331" />
-      <entry key="S30" value="10.411473029094747" />
-      <entry key="S60" value="15.903823208314648" />
-      <entry key="M2" value="22.831157240158234" />
-      <entry key="M5" value="31.712489814736944" />
-      <entry key="M10" value="39.813752629226975" />
-      <entry key="M15" value="45.57853161862543" />
-      <entry key="M30" value="55.19192908127914" />
-      <entry key="H1" value="62.393359127688406" />
-      <entry key="H2" value="66.84662244452858" />
-      <entry key="H4" value="69.32871649472884" />
-      <entry key="D1" value="71.5409993643733" />
-      <entry key="W1" value="71.93408204844928" />
+      <entry key="MS100" value="1.3483546139734057" />
+      <entry key="MS500" value="1.8511601282354326" />
+      <entry key="S2" value="2.4054114196630763" />
+      <entry key="S5" value="4.189234712443166" />
+      <entry key="S10" value="6.3320007275975785" />
+      <entry key="S30" value="11.40093146060919" />
+      <entry key="S60" value="16.89601378788118" />
+      <entry key="M2" value="23.825651709723044" />
+      <entry key="M5" value="32.70946667842643" />
+      <entry key="M10" value="40.81186667696453" />
+      <entry key="M15" value="46.577096717267004" />
+      <entry key="M30" value="56.19106354845155" />
+      <entry key="H1" value="63.39287089703354" />
+      <entry key="H2" value="67.84636118005908" />
+      <entry key="H4" value="70.32858108332711" />
+      <entry key="D1" value="72.54097608586353" />
+      <entry key="W1" value="72.93407870492732" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

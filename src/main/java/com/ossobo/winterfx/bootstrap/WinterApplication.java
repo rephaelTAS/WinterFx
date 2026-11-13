@@ -467,7 +467,7 @@ public final class WinterApplication {
         if (w <= 0 || h <= 0) {
             primaryStage.sizeToScene();
         }
-
+        primaryStage.setMaximized(descriptor.maximized());
         primaryStage.show();
 
         LOGGER.log(System.Logger.Level.INFO,

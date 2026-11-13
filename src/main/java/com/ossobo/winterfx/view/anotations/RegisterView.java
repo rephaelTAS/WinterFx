@@ -34,6 +34,7 @@ public @interface RegisterView {
     boolean resizable() default true;
     boolean centered() default true;
     boolean alwaysOnTop() default false;
+    boolean maximized() default false;
     StageStyle stageStyle() default StageStyle.DECORATED;
     AlertType alertType() default AlertType.INFO;
     Modality modality() default Modality.NONE;
