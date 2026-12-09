@@ -5,7 +5,7 @@
          https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.ossobo</groupId>
+    <groupId>io.github.rephaeltas</groupId>
     <artifactId>winterfx</artifactId>
     <version>26.12.09</version>
     <packaging>jar</packaging>

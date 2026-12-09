@@ -44,7 +44,7 @@ Adicione o repositório GitHub Packages e a dependência ao `pom.xml`:
 
 <dependencies>
     <dependency>
-        <groupId>com.ossobo</groupId>
+        <groupId>io.github.rephaeltas</groupId>
         <artifactId>winterfx</artifactId>
         <version>26.12.09</version>
     </dependency>
@@ -551,7 +551,8 @@ A publicação usa o perfil `release` e o
 Antes da primeira publicação:
 
 1. Crie uma conta no Central Publishing Portal.
-2. Verifique o namespace `com.ossobo`.
+2. Use o namespace `io.github.rephaeltas`, associado à conta GitHub
+   `rephaelTAS`.
 3. Gere um User Token no portal.
 4. Configure o servidor `central` em `~/.m2/settings.xml`, sem salvar o token
    no repositório.
@@ -581,6 +582,10 @@ mvn -P release clean deploy
 O deploy gera o JAR principal, JAR de fontes, Javadoc e assinaturas GPG.
 Por padrão, o deployment fica aguardando validação/publicação no Central
 Publisher Portal.
+
+O `groupId` Maven é `io.github.rephaeltas`. Os nomes de pacote Java existentes
+continuam sendo `com.ossobo.winterfx`; alterar o `groupId` não renomeia as APIs
+Java do framework.
 
 ## Licença
 
