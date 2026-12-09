@@ -513,11 +513,53 @@ incluídos na pasta `src/test`.
 
 ## Publicação
 
-O Maven está configurado para publicar no GitHub Packages:
+O projeto está configurado para publicar artefatos no GitHub Packages e no
+Maven Central.
+
+### GitHub Packages
 
 ```text
 https://maven.pkg.github.com/rephaelTAS/WinterFx
 ```
+
+### Maven Central
+
+A publicação usa o perfil `release` e o
+`central-publishing-maven-plugin`.
+
+Antes da primeira publicação:
+
+1. Crie uma conta no Central Publishing Portal.
+2. Verifique o namespace `com.ossobo`.
+3. Gere um User Token no portal.
+4. Configure o servidor `central` em `~/.m2/settings.xml`, sem salvar o token
+   no repositório.
+5. Gere ou importe uma chave GPG e publique a chave pública em um servidor de
+   chaves.
+
+Exemplo privado de `~/.m2/settings.xml`:
+
+```xml
+<settings>
+    <servers>
+        <server>
+            <id>central</id>
+            <username>SEU_TOKEN_USERNAME</username>
+            <password>SEU_TOKEN_PASSWORD</password>
+        </server>
+    </servers>
+</settings>
+```
+
+Com as credenciais configuradas:
+
+```bash
+mvn -P release clean deploy
+```
+
+O deploy gera o JAR principal, JAR de fontes, Javadoc e assinaturas GPG.
+Por padrão, o deployment fica aguardando validação/publicação no Central
+Publisher Portal.
 
 ## Licença
 
