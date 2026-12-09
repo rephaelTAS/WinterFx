@@ -45,7 +45,7 @@ Adicione o repositório GitHub Packages e a dependência ao `pom.xml`:
 <dependencies>
     <dependency>
         <groupId>com.ossobo</groupId>
-        <artifactId>WinterFx</artifactId>
+        <artifactId>winterfx</artifactId>
         <version>26.12.09</version>
     </dependency>
 </dependencies>
@@ -520,6 +520,27 @@ Maven Central.
 
 ```text
 https://maven.pkg.github.com/rephaelTAS/WinterFx
+```
+
+Configure em `~/.m2/settings.xml` um servidor Maven com ID `github`:
+
+```xml
+<settings>
+    <servers>
+        <server>
+            <id>github</id>
+            <username>SEU_USUARIO_GITHUB</username>
+            <password>SEU_PERSONAL_ACCESS_TOKEN</password>
+        </server>
+    </servers>
+</settings>
+```
+
+O token precisa da permissão `write:packages` e do acesso `read:packages`
+quando necessário. Para publicar sem assinatura GPG:
+
+```bash
+mvn clean deploy
 ```
 
 ### Maven Central
