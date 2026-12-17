@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="4b04b245-efc6-47d0-b262-4ff50c2f6c7c" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/cache/CacheManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/cache/CacheManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/ResourceAnnotationScanner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/ResourceAnnotationScanner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/ScannerEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/scanner/ScannerEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/anotations/InjectView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/anotations/InjectView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/injection/ViewCompositionInjector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ossobo/winterfx/view/injection/ViewCompositionInjector.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.6027061680103416" />
+      <entry key="MS500" value="4.232109473366352" />
+      <entry key="S2" value="6.11534967198131" />
+      <entry key="S5" value="7.557458115467129" />
+      <entry key="S10" value="9.715026655659864" />
+      <entry key="S30" value="13.480260603666899" />
+      <entry key="S60" value="15.572605214887792" />
+      <entry key="M2" value="20.62188225390037" />
+      <entry key="M5" value="39.049019639607856" />
+      <entry key="M10" value="63.9634103317049" />
+      <entry key="M15" value="84.7492871961979" />
+      <entry key="M30" value="130.37596630751108" />
+      <entry key="H1" value="176.58807127952488" />
+      <entry key="H2" value="211.30654062044022" />
+      <entry key="H4" value="232.88839795027096" />
+      <entry key="D1" value="253.54254607263567" />
+      <entry key="W1" value="257.3561682995169" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.2341673457353944E-190" />
+      <entry key="S10" value="1.1109308465135864E-95" />
+      <entry key="S30" value="2.231322485352626E-32" />
+      <entry key="S60" value="1.4937611895332195E-16" />
+      <entry key="M2" value="1.22224005912072E-8" />
+      <entry key="M5" value="6.951830287104303E-4" />
+      <entry key="M10" value="0.02953820824768783" />
+      <entry key="M15" value="0.11066547527185773" />
+      <entry key="M30" value="0.4470424799006359" />
+      <entry key="H1" value="0.9324016986724788" />
+      <entry key="H2" value="1.3606821991979468" />
+      <entry key="H4" value="1.6481659118794008" />
+      <entry key="D1" value="1.936290668514904" />
+      <entry key="W1" value="1.9907657768664124" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.5171509035962762" />
+      <entry key="MS500" value="4.1700092385311525" />
+      <entry key="S2" value="6.091753817128723" />
+      <entry key="S5" value="7.54604118114678" />
+      <entry key="S10" value="9.707649794379773" />
+      <entry key="S30" value="13.476683322242636" />
+      <entry key="S60" value="15.570507916809555" />
+      <entry key="M2" value="20.620521487699683" />
+      <entry key="M5" value="39.04871851650006" />
+      <entry key="M10" value="63.992013424165606" />
+      <entry key="M15" value="84.85894012066207" />
+      <entry key="M30" value="130.82191963357585" />
+      <entry key="H1" value="177.51957792710536" />
+      <entry key="H2" value="212.66663381845328" />
+      <entry key="H4" value="234.53622393417496" />
+      <entry key="D1" value="255.47877270211112" />
+      <entry key="W1" value="259.3469247312922" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3L31sRcZhcWDGLtPpUW2dfZ2twQ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/rtas/02_IdeaProjects/01_Projetos/Calculadora&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;SDKs&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/java/ossobo/winterfx" />
+      <recent name="$PROJECT_DIR$/src/main/resources" />
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Launcher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ossobo.winterfx.Launcher" />
+      <module name="WinterFx" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.ossobo.winterfx.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Launcher" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="4b04b245-efc6-47d0-b262-4ff50c2f6c7c" name="Changes" comment="" />
+      <created>1792668145134</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1792668145134</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
